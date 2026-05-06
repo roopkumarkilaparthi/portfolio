@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roopkumar Kilaparthi — Creative Director</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #0a0a0a;
+    --white: #f5f0e8;
+    --cream: #ede8dc;
+    --accent: #e84c1e;
+    --accent2: #f5a623;
+    --muted: #7a7670;
+    --card-bg: #151515;
+    --border: rgba(245,240,232,0.12);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    width: 12px; height: 12px;
+    background: var(--accent);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.15s ease, width 0.2s, height 0.2s;
+    transform: translate(-50%, -50%);
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(232,76,30,0.5);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9998;
+    transition: transform 0.35s ease, width 0.3s, height 0.3s;
+    transform: translate(-50%, -50%);
+  }
+  body:has(a:hover) .cursor, body:has(button:hover) .cursor { transform: translate(-50%,-50%) scale(2); }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.5rem 3rem;
+    z-index: 100;
+    background: linear-gradient(to bottom, rgba(10,10,10,0.95), transparent);
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    letter-spacing: 0.1em;
+    color: var(--white);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--white); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8rem 3rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-eyebrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--accent);
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block; width: 3rem; height: 1px;
+    background: var(--accent);
+  }
+  .hero-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(5rem, 12vw, 11rem);
+    line-height: 0.92;
+    letter-spacing: -0.01em;
+    margin-bottom: 1.5rem;
+  }
+  .hero-name .line2 { color: var(--accent); }
+  .hero-desc {
+    max-width: 480px;
+    font-size: 1.05rem;
+    line-height: 1.75;
+    color: rgba(245,240,232,0.65);
+    margin-bottom: 3rem;
+  }
+  .hero-cta {
+    display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: var(--white);
+    padding: 1rem 2.5rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border: none;
+    cursor: none;
+    transition: background 0.2s, transform 0.2s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: #c93a10; transform: translateY(-2px); }
+  .btn-outline {
+    color: var(--white);
+    padding: 1rem 2.5rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border: 1px solid var(--border);
+    cursor: none;
+    transition: border-color 0.2s, transform 0.2s;
+    text-decoration: none;
+    display: inline-block;
+    background: transparent;
+  }
+  .btn-outline:hover { border-color: var(--white); transform: translateY(-2px); }
+
+  /* Hero bg decoration */
+  .hero-bg-text {
+    position: absolute;
+    right: -2rem;
+    top: 50%;
+    transform: translateY(-50%) rotate(90deg);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18vw;
+    color: rgba(255,255,255,0.025);
+    pointer-events: none;
+    white-space: nowrap;
+    letter-spacing: -0.02em;
+  }
+  .hero-scroll {
+    position: absolute;
+    bottom: 2.5rem; left: 3rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .hero-scroll::after {
+    content: '';
+    display: block; width: 2rem; height: 1px;
+    background: var(--muted);
+    animation: scrollLine 2s infinite;
+  }
+  @keyframes scrollLine {
+    0% { width: 0.5rem; opacity: 0.3; }
+    50% { width: 2.5rem; opacity: 1; }
+    100% { width: 0.5rem; opacity: 0.3; }
+  }
+
+  /* STATS BAR */
+  .stats-bar {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    padding: 2rem 3rem;
+    gap: 0;
+  }
+  .stat-item {
+    flex: 1;
+    padding: 0 2rem;
+    border-right: 1px solid var(--border);
+  }
+  .stat-item:first-child { padding-left: 0; }
+  .stat-item:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3.5rem;
+    color: var(--white);
+    line-height: 1;
+  }
+  .stat-num span { color: var(--accent); }
+  .stat-label {
+    font-size: 0.8rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 0.25rem;
+  }
+
+  /* ABOUT */
+  .section {
+    padding: 7rem 3rem;
+  }
+  .section-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .section-tag::before {
+    content: '//';
+    opacity: 0.5;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    line-height: 0.95;
+    margin-bottom: 2rem;
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+    margin-top: 3rem;
+  }
+  .about-text {
+    font-size: 1.05rem;
+    line-height: 1.85;
+    color: rgba(245,240,232,0.7);
+  }
+  .about-text p + p { margin-top: 1.25rem; }
+  .about-text strong { color: var(--white); font-weight: 500; }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+  }
+  .skill-card {
+    background: var(--black);
+    padding: 2rem;
+    transition: background 0.2s;
+  }
+  .skill-card:hover { background: var(--card-bg); }
+  .skill-icon {
+    font-size: 1.75rem;
+    margin-bottom: 1rem;
+  }
+  .skill-name {
+    font-size: 1rem;
+    font-weight: 500;
+    margin-bottom: 0.4rem;
+  }
+  .skill-desc {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* EXPERIENCE */
+  .exp-timeline {
+    margin-top: 3rem;
+    position: relative;
+    padding-left: 2rem;
+  }
+  .exp-timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 1px;
+    background: var(--border);
+  }
+  .exp-item {
+    margin-bottom: 3.5rem;
+    position: relative;
+    padding-left: 2rem;
+  }
+  .exp-item::before {
+    content: '';
+    position: absolute;
+    left: -2.45rem;
+    top: 0.45rem;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--black);
+    box-shadow: 0 0 0 1px var(--accent);
+  }
+  .exp-period {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+  .exp-role {
+    font-size: 1.25rem;
+    font-weight: 500;
+    margin-bottom: 0.25rem;
+  }
+  .exp-company {
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin-bottom: 0.75rem;
+  }
+  .exp-desc {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: rgba(245,240,232,0.6);
+    max-width: 560px;
+  }
+
+  /* PORTFOLIO */
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    margin-top: 3rem;
+  }
+  .portfolio-item {
+    background: var(--card-bg);
+    aspect-ratio: 4/3;
+    position: relative;
+    overflow: hidden;
+    cursor: none;
+  }
+  .portfolio-item:nth-child(1) { grid-column: span 2; aspect-ratio: auto; min-height: 320px; }
+  .portfolio-item:nth-child(5) { grid-column: span 2; aspect-ratio: auto; min-height: 280px; }
+
+  .portfolio-placeholder {
+    width: 100%; height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    color: var(--muted);
+    position: relative;
+  }
+  .portfolio-placeholder::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  /* Color variety for portfolio cards */
+  .portfolio-item:nth-child(1) .portfolio-placeholder { background: #111; }
+  .portfolio-item:nth-child(2) .portfolio-placeholder { background: #0f0f0f; }
+  .portfolio-item:nth-child(3) .portfolio-placeholder { background: #131313; }
+  .portfolio-item:nth-child(4) .portfolio-placeholder { background: #0c0c0c; }
+  .portfolio-item:nth-child(5) .portfolio-placeholder { background: #101010; }
+  .portfolio-item:nth-child(6) .portfolio-placeholder { background: #121212; }
+
+  .portfolio-icon {
+    font-size: 2.5rem;
+    opacity: 0.3;
+    transition: opacity 0.3s, transform 0.3s;
+  }
+  .portfolio-item:hover .portfolio-icon {
+    opacity: 0.6;
+    transform: scale(1.1);
+  }
+  .portfolio-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0.35;
+    transition: opacity 0.3s;
+  }
+  .portfolio-item:hover .portfolio-label { opacity: 0.65; }
+
+  .portfolio-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(232,76,30,0.9);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 2rem;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  .portfolio-item:hover .portfolio-overlay { opacity: 1; }
+  .portfolio-overlay-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    color: var(--white);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+  .portfolio-overlay-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.7);
+  }
+  .portfolio-upload-note {
+    margin-top: 2rem;
+    padding: 1.5rem 2rem;
+    border: 1px dashed rgba(245,240,232,0.15);
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+  .upload-icon { font-size: 1.5rem; opacity: 0.4; }
+  .upload-text { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+  .upload-text strong { color: var(--accent); }
+
+  /* CONTACT */
+  .contact-section {
+    padding: 7rem 3rem;
+    border-top: 1px solid var(--border);
+  }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    margin-top: 3rem;
+    align-items: start;
+  }
+  .contact-big {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 7vw, 7rem);
+    line-height: 0.92;
+    margin-bottom: 1.5rem;
+  }
+  .contact-big .accent { color: var(--accent); }
+  .contact-sub {
+    font-size: 1rem;
+    line-height: 1.75;
+    color: rgba(245,240,232,0.6);
+    margin-bottom: 2.5rem;
+    max-width: 380px;
+  }
+  .contact-links { display: flex; flex-direction: column; gap: 1.25rem; }
+  .contact-link-item {
+    display: flex; align-items: center; gap: 1rem;
+    text-decoration: none;
+    color: var(--white);
+    padding: 1.25rem 1.5rem;
+    border: 1px solid var(--border);
+    transition: border-color 0.2s, background 0.2s;
+    font-size: 0.9rem;
+  }
+  .contact-link-item:hover { border-color: var(--accent); background: rgba(232,76,30,0.08); }
+  .contact-link-icon { font-size: 1.1rem; color: var(--accent); }
+  .contact-link-label { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); }
+  .contact-link-value { font-size: 0.9rem; color: var(--white); margin-top: 0.1rem; }
+
+  /* FOOTER */
+  footer {
+    padding: 2rem 3rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.1em;
+  }
+  .footer-logo span { color: var(--accent); }
+  .footer-copy {
+    font-size: 0.75rem;
+    color: var(--muted);
+    font-family: 'Space Mono', monospace;
+  }
+
+  /* FADE IN ANIMATIONS */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-in.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 1.25rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { padding: 7rem 1.5rem 3rem; }
+    .stats-bar { flex-direction: column; padding: 2rem 1.5rem; gap: 2rem; }
+    .stat-item { border-right: none; border-bottom: 1px solid var(--border); padding: 0 0 2rem; }
+    .stat-item:last-child { border-bottom: none; }
+    .section { padding: 4rem 1.5rem; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .portfolio-grid { grid-template-columns: 1fr; }
+    .portfolio-item:nth-child(1), .portfolio-item:nth-child(5) { grid-column: span 1; }
+    footer { flex-direction: column; gap: 1rem; padding: 2rem 1.5rem; }
+    .skills-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">ROOP<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-text">CREATIVE</div>
+  <div class="hero-eyebrow">Creative Director & Digital Strategist</div>
+  <h1 class="hero-name">
+    ROOPKUMAR<br>
+    <span class="line2">KILAPARTHI</span>
+  </h1>
+  <p class="hero-desc">
+    IT & System Manager, Creative Head and Social Media Strategist at ResoVIZAG — 
+    crafting visual stories through video, motion, and design for over 5 years.
+  </p>
+  <div class="hero-cta">
+    <a href="#work" class="btn-primary">View Work</a>
+    <a href="#contact" class="btn-outline">Get In Touch</a>
+  </div>
+  <div class="hero-scroll">Scroll</div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar fade-in">
+  <div class="stat-item">
+    <div class="stat-num">5<span>+</span></div>
+    <div class="stat-label">Years Experience</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">3<span>x</span></div>
+    <div class="stat-label">Roles at ResoVIZAG</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">6<span>+</span></div>
+    <div class="stat-label">Years at Resonance</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">∞</div>
+    <div class="stat-label">Creative Projects</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+  <div class="section-tag">About Me</div>
+  <h2 class="section-title fade-in">MULTI-<br>DISCIPLINARY<br><span style="color:var(--accent)">CREATIVE</span></h2>
+  <div class="about-grid">
+    <div class="about-text fade-in">
+      <p>
+        Based in <strong>Visakhapatnam, Andhra Pradesh</strong>, I'm a creative professional who wears many hats — and wears them well. 
+        As the <strong>Creative Head, IT & System Manager,</strong> and <strong>Social Media Manager</strong> at ResoVIZAG, 
+        I oversee the full creative pipeline from concept to delivery.
+      </p>
+      <p>
+        My journey began in digital marketing, where I spent over 5 years leading the digital marketing department at 
+        <strong>Resonance Eduventures Limited</strong> — one of India's top education groups — before stepping fully into 
+        creative direction.
+      </p>
+      <p>
+        I specialise in <strong>video editing, graphic design</strong>, and <strong>digital marketing strategy</strong>, 
+        blending technical skill with a sharp visual eye to build brands that resonate.
+      </p>
+    </div>
+    <div class="skills-grid fade-in">
+      <div class="skill-card">
+        <div class="skill-icon">🎬</div>
+        <div class="skill-name">Video Editing</div>
+        <div class="skill-desc">Cinematic cuts, motion graphics, and story-driven edits</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🎨</div>
+        <div class="skill-name">Graphic Design</div>
+        <div class="skill-desc">Brand visuals, layouts, and digital assets</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">📱</div>
+        <div class="skill-name">Social Media</div>
+        <div class="skill-desc">Strategy, content planning, and community growth</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">💻</div>
+        <div class="skill-name">IT & Systems</div>
+        <div class="skill-desc">Infrastructure, digital tools, and tech management</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="section" id="experience" style="border-top: 1px solid var(--border);">
+  <div class="section-tag">Experience</div>
+  <h2 class="section-title fade-in">CAREER<br><span style="color:var(--accent)">JOURNEY</span></h2>
+  <div class="exp-timeline fade-in">
+
+    <div class="exp-item">
+      <div class="exp-period">Feb 2025 — Present</div>
+      <div class="exp-role">Creative Head</div>
+      <div class="exp-company">ResoVIZAG · Visakhapatnam</div>
+      <div class="exp-desc">Leading the creative vision across all channels — overseeing visual content strategy, team direction, and brand consistency for ResoVIZAG.</div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-period">Jul 2021 — Present</div>
+      <div class="exp-role">Video Editor</div>
+      <div class="exp-company">ResoVIZAG · Visakhapatnam, Andhra Pradesh</div>
+      <div class="exp-desc">Producing high-quality video content — from raw footage to polished, audience-ready edits — for educational and promotional campaigns.</div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-period">Jun 2021 — Dec 2025</div>
+      <div class="exp-role">Graphic Designer</div>
+      <div class="exp-company">ResoVIZAG</div>
+      <div class="exp-desc">Designed visual assets for social media, print, and digital platforms — maintaining a consistent and compelling brand identity.</div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-period">Jul 2019 — Aug 2024</div>
+      <div class="exp-role">Lead — Digital Marketing Department</div>
+      <div class="exp-company">Resonance Eduventures Limited · Visakhapatnam</div>
+      <div class="exp-desc">Led the digital marketing function for one of India's top educational institutions — driving campaigns, managing channels, and growing online presence over 5+ years.</div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-period">Jan 2018 — Jul 2019</div>
+      <div class="exp-role">Computer Operator</div>
+      <div class="exp-company">Resonance Eduventures Limited</div>
+      <div class="exp-desc">Managed data operations and computer systems, building a strong technical foundation that underpins my current IT management role.</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- WORK / PORTFOLIO -->
+<section class="section" id="work" style="border-top: 1px solid var(--border); padding-bottom: 4rem;">
+  <div class="section-tag">Portfolio</div>
+  <h2 class="section-title fade-in">SELECTED<br><span style="color:var(--accent)">WORK</span></h2>
+
+  <div class="portfolio-grid fade-in">
+    <div class="portfolio-item">
+      <div class="portfolio-placeholder">
+        <div class="portfolio-icon">🎬</div>
+        <div class="portfolio-label">Video Project</div>
+      </div>
+      <div class="portfolio-overlay">
+        <div class="portfolio-overlay-title">Brand Campaign Reel</div>
+        <div class="portfolio-overlay-tag">Video Editing · Motion</div>
+      </div>
+    </div>
+    <div class="portfolio-item">
+      <div class="portfolio-placeholder">
+        <div class="portfolio-icon">🎨</div>
+        <div class="portfolio-label">Design Work</div>
+      </div>
+      <div class="portfolio-overlay">
+        <div class="portfolio-overlay-title">Brand Identity</div>
+        <div class="portfolio-overlay-tag">Graphic Design</div>
+      </div>
+    </div>
+    <div class="portfolio-item">
+      <div class="portfolio-placeholder">
+        <div class="portfolio-icon">📱</div>
+        <div class="portfolio-label">Social Media</div>
+      </div>
+      <div class="portfolio-overlay">
+        <div class="portfolio-overlay-title">Social Campaign</div>
+        <div class="portfolio-overlay-tag">Social Media · Strategy</div>
+      </div>
+    </div>
+    <div class="portfolio-item">
+      <div class="portfolio-placeholder">
+        <div class="portfolio-icon">✏️</div>
+        <div class="portfolio-label">Graphic Design</div>
+      </div>
+      <div class="portfolio-overlay">
+        <div class="portfolio-overlay-title">Visual Assets</div>
+        <div class="portfolio-overlay-tag">Graphic Design</div>
+      </div>
+    </div>
+    <div class="portfolio-item">
+      <div class="portfolio-placeholder">
+        <div class="portfolio-icon">🎞️</div>
+        <div class="portfolio-label">Video Edit</div>
+      </div>
+      <div class="portfolio-overlay">
+        <div class="portfolio-overlay-title">Promo Video</div>
+        <div class="portfolio-overlay-tag">Video · Motion Graphics</div>
+      </div>
+    </div>
+    <div class="portfolio-item">
+      <div class="portfolio-placeholder">
+        <div class="portfolio-icon">📊</div>
+        <div class="portfolio-label">Digital Marketing</div>
+      </div>
+      <div class="portfolio-overlay">
+        <div class="portfolio-overlay-title">Digital Strategy</div>
+        <div class="portfolio-overlay-tag">Marketing · Analytics</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="portfolio-upload-note fade-in">
+    <div class="upload-icon">📁</div>
+    <div class="upload-text">
+      <strong>Add your designs & videos</strong> — Share your actual work files and I'll embed them directly into this portfolio. 
+      Upload images, video thumbnails, or links to your reels and I'll replace these placeholders with your real projects.
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="section-tag">Contact</div>
+  <div class="contact-grid">
+    <div>
+      <div class="contact-big fade-in">LET'S<br>CREATE<br><span class="accent">TOGETHER</span></div>
+      <p class="contact-sub">
+        Whether it's a brand film, a campaign strategy, or a creative collaboration — 
+        I'd love to hear what you're building.
+      </p>
+      <a href="mailto:kumarkilaparthi5577@gmail.com" class="btn-primary" style="text-decoration:none;">
+        Send a Message
+      </a>
+    </div>
+    <div class="contact-links fade-in">
+      <a href="mailto:kumarkilaparthi5577@gmail.com" class="contact-link-item">
+        <div class="contact-link-icon">✉</div>
+        <div>
+          <div class="contact-link-label">Email</div>
+          <div class="contact-link-value">kumarkilaparthi5577@gmail.com</div>
+        </div>
+      </a>
+      <a href="https://www.linkedin.com/in/roopkumarkilaparthi-4ba1251b4" target="_blank" class="contact-link-item">
+        <div class="contact-link-icon">in</div>
+        <div>
+          <div class="contact-link-label">LinkedIn</div>
+          <div class="contact-link-value">roopkumarkilaparthi</div>
+        </div>
+      </a>
+      <div class="contact-link-item" style="cursor:default;">
+        <div class="contact-link-icon">📍</div>
+        <div>
+          <div class="contact-link-label">Location</div>
+          <div class="contact-link-value">Visakhapatnam, Andhra Pradesh, India</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">ROOP<span>.</span>KUMAR</div>
+  <div class="footer-copy">© 2025 Roopkumar Kilaparthi. All rights reserved.</div>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+    setTimeout(() => {
+      ring.style.left = e.clientX + 'px';
+      ring.style.top = e.clientY + 'px';
+    }, 80);
+  });
+
+  // Scroll fade-in
+  const fadeEls = document.querySelectorAll('.fade-in');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), 80);
+      }
+    });
+  }, { threshold: 0.1 });
+  fadeEls.forEach(el => observer.observe(el));
+
+  // Hero text animation on load
+  window.addEventListener('load', () => {
+    document.querySelector('.hero-eyebrow').style.cssText = 'opacity:1; transform:none; transition: opacity 0.6s 0.2s ease, transform 0.6s 0.2s ease;';
+    document.querySelector('.hero-name').style.cssText = 'opacity:1; transform:none; transition: opacity 0.7s 0.35s ease, transform 0.7s 0.35s ease;';
+    document.querySelector('.hero-desc').style.cssText = 'opacity:1; transform:none; transition: opacity 0.6s 0.55s ease, transform 0.6s 0.55s ease;';
+    document.querySelector('.hero-cta').style.cssText = 'opacity:1; transform:none; transition: opacity 0.6s 0.7s ease, transform 0.6s 0.7s ease;';
+  });
+
+  // Set initial hero opacity
+  ['.hero-eyebrow','.hero-name','.hero-desc','.hero-cta'].forEach(sel => {
+    const el = document.querySelector(sel);
+    if(el) { el.style.opacity = '0'; el.style.transform = 'translateY(20px)'; }
+  });
+</script>
+</body>
+</html>
